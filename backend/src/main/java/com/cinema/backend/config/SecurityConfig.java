@@ -9,6 +9,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 
 import java.util.List;
 
@@ -33,7 +34,11 @@ public class SecurityConfig {
                         .anyRequest().permitAll()
                 )
                 .formLogin(form -> form.disable())
-                .httpBasic(basic -> basic.disable());
+                .httpBasic(basic -> basic.disable())
+                .addFilterBefore(
+                        new AdminAuthorizationFilter(),
+                        AuthorizationFilter.class
+                );
 
         // Needed for H2 console
         http.headers(headers ->
