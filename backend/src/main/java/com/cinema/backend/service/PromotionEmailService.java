@@ -10,10 +10,17 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+import org.springframework.mail.MailException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.List;
 
 @Service
 public class PromotionEmailService {
+
+    private static final Logger logger =
+        LoggerFactory.getLogger(PromotionEmailService.class);
 
     private final JavaMailSender mailSender;
     private final CustomerRepository customerRepository;
@@ -83,7 +90,18 @@ public class PromotionEmailService {
             );
 
 
-            mailSender.send(message);
+            try {
+
+                mailSender.send(message);
+
+                } catch (MailException e) {
+
+                logger.warn(
+                        "Unable to send promotional email for promotion ID {}",
+                        promotion.getId(),
+                        e
+                );
+                }
         }
     }
 }

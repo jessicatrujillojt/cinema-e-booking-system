@@ -11,4 +11,9 @@ public interface PromotionRepository
     boolean existsByPromoCodeIgnoreCase(String promoCode);
 
     Optional<Promotion> findByPromoCodeIgnoreCase(String promoCode);
+
+    boolean existsByPromoCodeIgnoreCaseAndIdNot(
+            String promoCode,
+            Long id
+    );
 }
