@@ -1,0 +1,136 @@
+.promotions-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.promotions-section h3 {
+    color: #45255c;
+    font-size: 26px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.promotion-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.promotion-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.promotion-table th {
+    background: #3c2048;
+    color: #ffffff;
+    padding: 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.promotion-table td {
+    padding: 16px;
+    color: #302039;
+    border-bottom: 1px solid #e5dce9;
+    text-align: left;
+}
+
+.promotion-table tbody tr:nth-child(even) {
+    background: #f7f3fa;
+}
+
+.promotion-table tbody tr:hover {
+    background: #eee6f3;
+}
+
+.promotion-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.promotion-code {
+    font-weight: bold;
+    color: #45255c;
+    overflow-wrap: anywhere;
+}
+
+.promotion-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.promotion-status.active {
+    background: #e2f4e9;
+    color: #278355;
+}
+
+.promotion-status.expired {
+    background: #fce8eb;
+    color: #c44555;
+}
+
+.promotion-status.inactive {
+    background: #eee8f1;
+    color: #796681;
+}
+
+.promotion-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.promotion-actions button {
+    padding: 8px 14px;
+    margin: 0;
+    width: auto;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.promotion-actions .promotion-edit {
+    background: #45255c;
+    color: #ffffff;
+}
+
+.promotion-actions .promotion-edit:hover {
+    background: #65417d;
+}
+
+.promotion-actions .promotion-delete {
+    background: #c44555;
+    color: #ffffff;
+}
+
+.promotion-actions .promotion-delete:hover {
+    background: #a93645;
+}
+
+.promotion-table .empty-promotions {
+    text-align: center;
+    padding: 30px;
+    color: #796681;
+}
+
+@media (max-width: 768px) {
+    .promotions-section {
+        width: 95%;
+    }
+
+    .promotion-table th,
+    .promotion-table td {
+        padding: 12px;
+    }
+}
