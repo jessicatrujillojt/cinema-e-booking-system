@@ -2,6 +2,23 @@
 
 cd "$(dirname "$0")"
 
+# Load private environment configuration
+ENV_FILE="$HOME/.config/cinema-ebooking/.env"
+
+if [ ! -f "$ENV_FILE" ]; then
+    echo "Missing private environment configuration: $ENV_FILE"
+    exit 1
+fi
+
+set -a
+source "$ENV_FILE"
+set +a
+
+if [ -z "$CARD_ENCRYPTION_KEY" ]; then
+    echo "Missing CARD_ENCRYPTION_KEY."
+    exit 1
+fi
+
 export JAVA_HOME=$(/usr/libexec/java_home)
 
 cleanup() {
@@ -25,7 +42,7 @@ echo "Starting backend..."
 ) &
 
 echo "Starting frontend on http://localhost:5501 ..."
-python3 -m http.server 5501 &
+python3 -m http.server 5501 --bind 127.0.0.1 &
 
 echo
 echo "Cinema E-Booking System is running."
