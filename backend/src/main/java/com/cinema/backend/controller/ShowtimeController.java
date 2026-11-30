@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -33,10 +34,9 @@ public class ShowtimeController {
         this.showroomRepository = showroomRepository;
     }
 
-
     // Schedule a new showtime
     @PostMapping
-    public ResponseEntity<?> addShowtime(
+    public synchronized ResponseEntity<?> addShowtime(
             @RequestBody ShowtimeRequest request
     ) {
 
@@ -51,7 +51,6 @@ public class ShowtimeController {
                     .body("Movie, showroom, date, and time are required.");
         }
 
-
         Movie movie = movieRepository
                 .findById(request.getMovieId())
                 .orElse(null);
@@ -61,7 +60,6 @@ public class ShowtimeController {
                     .badRequest()
                     .body("Movie not found.");
         }
-
 
         Showroom showroom = showroomRepository
                 .findById(request.getShowroomId())
@@ -73,48 +71,55 @@ public class ShowtimeController {
                     .body("Showroom not found.");
         }
 
-
-        List<Showtime> existingShowtimes =
-            showtimeRepository
-                    .findByShowroomIdAndShowDate(
-                            request.getShowroomId(),
-                            request.getShowDate()
-                    );
-
-    LocalTime newStart =
-            request.getShowTime();
-
-    LocalTime newEnd =
-            newStart.plusMinutes(
-                    movie.getDurationMinutes()
-            );
-
-    for (Showtime existingShowtime : existingShowtimes) {
-
-        LocalTime existingStart =
-                existingShowtime.getShowTime();
-
-        LocalTime existingEnd =
-                existingStart.plusMinutes(
-                        existingShowtime
-                                .getMovie()
-                                .getDurationMinutes()
-                );
-
-        boolean overlaps =
-                newStart.isBefore(existingEnd) &&
-                newEnd.isAfter(existingStart);
-
-        if (overlaps) {
+        // Validate movie duration
+        if (movie.getDurationMinutes() <= 0) {
             return ResponseEntity
                     .badRequest()
-                    .body(
-                            "This showroom already has a movie scheduled during that time."
-                    );
+                    .body("Movie duration must be greater than zero.");
         }
-    }
 
+        // Retrieve all existing showtimes in this showroom
+        List<Showtime> existingShowtimes =
+                showtimeRepository.findByShowroomId(
+                        request.getShowroomId()
+                );
 
+        // Calculate the proposed movie's start and end
+        LocalDateTime newStart = LocalDateTime.of(
+                request.getShowDate(),
+                request.getShowTime()
+        );
+
+        LocalDateTime newEnd = newStart.plusMinutes(
+                movie.getDurationMinutes()
+        );
+
+        // Check for overlapping showtimes
+        for (Showtime existingShowtime : existingShowtimes) {
+
+            LocalDateTime existingStart = LocalDateTime.of(
+                    existingShowtime.getShowDate(),
+                    existingShowtime.getShowTime()
+            );
+
+            LocalDateTime existingEnd = existingStart.plusMinutes(
+                    existingShowtime.getMovie().getDurationMinutes()
+            );
+
+            boolean overlaps =
+                    newStart.isBefore(existingEnd) &&
+                    newEnd.isAfter(existingStart);
+
+            if (overlaps) {
+                return ResponseEntity
+                        .badRequest()
+                        .body(
+                                "This showroom already has a movie scheduled during that time."
+                        );
+            }
+        }
+
+        // Save showtime if no conflicts exist
         Showtime showtime = new Showtime();
 
         showtime.setMovie(movie);
@@ -122,14 +127,11 @@ public class ShowtimeController {
         showtime.setShowDate(request.getShowDate());
         showtime.setShowTime(request.getShowTime());
 
-
         Showtime savedShowtime =
                 showtimeRepository.save(showtime);
 
-
         return ResponseEntity.ok(savedShowtime);
     }
-
 
     // Get all showtimes for one movie
     @GetMapping("/movie/{movieId}")
@@ -138,7 +140,6 @@ public class ShowtimeController {
     ) {
         return showtimeRepository.findByMovieId(movieId);
     }
-
 
     // Request body used when scheduling a showtime
     public static class ShowtimeRequest {

@@ -11,9 +11,11 @@ public interface ShowtimeRepository extends JpaRepository<Showtime, Long> {
 
     List<Showtime> findByMovieId(Long movieId);
 
+    List<Showtime> findByShowroomId(Long showroomId);
+
     List<Showtime> findByShowroomIdAndShowDate(
-        Long showroomId,
-        LocalDate showDate
+            Long showroomId,
+            LocalDate showDate
     );
 
     boolean existsByShowroomIdAndShowDateAndShowTime(
