@@ -133,6 +133,12 @@ public class ShowtimeController {
         return ResponseEntity.ok(savedShowtime);
     }
 
+    // Get all scheduled showtimes
+    @GetMapping
+    public List<Showtime> getAllShowtimes() {
+        return showtimeRepository.findAll();
+    }
+
     // Get all showtimes for one movie
     @GetMapping("/movie/{movieId}")
     public List<Showtime> getShowtimesByMovie(

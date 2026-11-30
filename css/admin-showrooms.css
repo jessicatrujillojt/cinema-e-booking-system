@@ -1,0 +1,260 @@
+.showroom-dashboard {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.showroom-heading {
+    color: #45255c;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.showroom-subheading {
+    color: #796681;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Showroom cards */
+
+.showroom-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.showroom-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border-top: 5px solid #45255c;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.showroom-card h3 {
+    color: #45255c;
+    font-size: 23px;
+    margin: 0 0 20px;
+}
+
+.showroom-capacity {
+    color: #45255c;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.showroom-label {
+    color: #796681;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.showroom-layout {
+    color: #54465e;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.showroom-card hr {
+    border: none;
+    border-top: 1px solid #e5dce9;
+    margin: 20px 0;
+}
+
+.showroom-count {
+    color: #45255c;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* Dashboard buttons */
+
+.showroom-card button,
+.showtime-filters button,
+.schedule-new-button {
+    background: #45255c;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.showroom-card button:hover,
+.showtime-filters button:hover,
+.schedule-new-button:hover {
+    background: #65417d;
+}
+
+.showroom-card button {
+    width: 100%;
+}
+
+/* Schedule section */
+
+.showtime-schedule {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.showtime-schedule h3 {
+    color: #45255c;
+    font-size: 24px;
+    margin: 0 0 25px;
+}
+
+/* Filters */
+
+.showtime-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.showtime-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.showtime-filter label {
+    color: #45255c;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.showtime-filter select,
+.showtime-filter input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d7cedd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #302039;
+    font-size: 14px;
+}
+
+#schedule-count {
+    color: #796681;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+/* Showtimes table */
+
+.showtime-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.showtime-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.showtime-table th {
+    background: #3c2048;
+    color: #ffffff;
+    padding: 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.showtime-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e5dce9;
+    color: #302039;
+    text-align: left;
+}
+
+.showtime-table tbody tr:nth-child(even) {
+    background: #f7f3fa;
+}
+
+.showtime-table tbody tr:hover {
+    background: #eee6f3;
+}
+
+.showtime-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Showtime status indicators */
+
+.showtime-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.showtime-status.upcoming {
+    background: #e2f4e9;
+    color: #278355;
+}
+
+.showtime-status.past {
+    background: #eee8f1;
+    color: #796681;
+}
+
+.showtime-table .empty-showtimes {
+    text-align: center;
+    padding: 30px;
+    color: #796681;
+}
+
+.schedule-new-button {
+    display: block;
+    margin: 25px auto;
+    padding: 14px 30px;
+    font-size: 16px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .showroom-dashboard {
+        width: 95%;
+    }
+
+    .showroom-cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .showtime-schedule {
+        padding: 15px;
+    }
+
+    .showtime-table th,
+    .showtime-table td {
+        padding: 12px;
+    }
+
+    .showtime-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

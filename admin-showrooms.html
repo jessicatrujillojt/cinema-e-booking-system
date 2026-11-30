@@ -23,7 +23,11 @@
         rel="stylesheet"
         href="css/styleadmin.css"
     >
-    <title>Document</title>
+
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/admin-showrooms.css">
+
+    <title>Manage Showrooms | 13th Reel</title>
 </head>
 <body>
     <nav>
@@ -45,7 +49,7 @@
                 type="button"
                 onclick="window.location.href='admin-showrooms.html'"
             >
-                Showrooms
+                 Manage Movies
             </button>
 
             <button
@@ -59,6 +63,87 @@
         </div>
 
     </nav>
-    <h3>Showrooms</h3>
+    <main class="showroom-dashboard">
+
+    <h2 class="showroom-heading">
+        Manage Showrooms
+    </h2>
+
+    <p class="showroom-subheading">
+        View showroom capacities and scheduled movies.
+    </p>
+
+    <div id="showroom-cards" class="showroom-cards">
+        <!-- Showrooms populated dynamically -->
+    </div>
+
+    <section class="showtime-schedule" id="schedule-section">
+
+        <h3>Scheduled Showtimes</h3>
+
+        <div class="showtime-filters">
+
+            <div class="showtime-filter">
+                <label for="showroom-filter">
+                    Showroom
+                </label>
+
+                <select id="showroom-filter">
+                    <option value="">All Showrooms</option>
+                </select>
+            </div>
+
+            <div class="showtime-filter">
+                <label for="date-filter">
+                    Date
+                </label>
+
+                <input type="date" id="date-filter">
+            </div>
+
+            <button type="button" id="clear-filters">
+                Clear Filters
+            </button>
+
+        </div>
+
+        <p id="schedule-count"></p>
+
+        <div class="showtime-table-wrapper">
+
+            <table class="showtime-table">
+
+                <thead>
+                    <tr>
+                        <th>Movie</th>
+                        <th>Showroom</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="showtime-table-body">
+                    <!-- Showtimes populated dynamically -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <button
+        type="button"
+        class="schedule-new-button"
+        onclick="window.location.href='adminhome.html#showtimeForm'"
+    >
+        + Schedule New Showtime
+    </button>
+
+</main>
+
+<script src="notifications.js"></script>
+<script src="admin-showrooms.js"></script>
 </body>
 </html>
