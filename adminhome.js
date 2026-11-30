@@ -81,13 +81,13 @@ async function addMovie(event) {
 
         if (!response.ok) {
             const errorMessage = await response.text();
-            alert(errorMessage);
+            showNotification(errorMessage, "error");
             return;
         }
 
         const savedMovie = await response.json();
-
-        alert(`Movie "${savedMovie.title}" added successfully.`);
+showNotification(`Movie "${savedMovie.title}" added successfully.`, "success");
+        
 
         await loadMovies();
 
@@ -96,7 +96,7 @@ async function addMovie(event) {
         .reset();
     } catch (error) {
         console.error("Add movie error:", error);
-        alert("Unable to add movie.");
+        showNotification("Unable to add movie.", "error");
     }
 }
 
@@ -377,14 +377,15 @@ async function addShowtime(event) {
             const errorMessage =
                 await response.text();
 
-            alert(errorMessage);
+            showNotification(errorMessage, "error");
             return;
         }
 
         await response.json();
 
-        alert(
-            "Showtime added successfully."
+        showNotification(
+            "Showtime added successfully.",
+            "success"
         );
 
         document
@@ -397,8 +398,9 @@ async function addShowtime(event) {
             error
         );
 
-        alert(
-            "Unable to add showtime."
+        showNotification(
+            "Unable to add showtime.",
+            "error"
         );
     }
 }
@@ -432,8 +434,9 @@ async function toggleMovieVisibility(movieId) {
             error
         );
 
-        alert(
-            "Unable to update movie visibility."
+        showNotification(
+            "Unable to update movie visibility.",
+            "error"
         );
     }
 }
@@ -468,16 +471,17 @@ async function deleteMovie(
 
         if (!response.ok) {
 
-            alert(
-                result.error ||
-                "Unable to delete movie."
+            showNotification(
+                result.error || "Unable to delete movie.",
+                "error"
             );
 
             return;
         }
 
-        alert(
-            result.message
+        showNotification(
+            result.message || "Movie deleted successfully.",
+            "success"
         );
 
         await loadMovies();
@@ -489,8 +493,9 @@ async function deleteMovie(
             error
         );
 
-        alert(
-            "Unable to delete movie."
+        showNotification(
+            "Unable to delete movie.",
+            "error"
         );
     }
 }
@@ -564,15 +569,16 @@ async function editMovie(movie) {
             const errorMessage =
                 await response.text();
 
-            alert(errorMessage);
+            showNotification(errorMessage, "error");
 
             return;
         }
 
         await response.json();
 
-        alert(
-            "Movie updated successfully."
+        showNotification(
+            "Movie updated successfully.",
+            "success"
         );
 
         await loadMovies();
@@ -584,8 +590,9 @@ async function editMovie(movie) {
             error
         );
 
-        alert(
-            "Unable to edit movie."
+        showNotification(
+            "Unable to edit movie.",
+            "error"
         );
     }
 }
