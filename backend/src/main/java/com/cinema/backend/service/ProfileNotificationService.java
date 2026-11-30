@@ -4,9 +4,15 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
+import org.springframework.mail.MailException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class ProfileNotificationService {
+
+    private static final Logger logger =
+        LoggerFactory.getLogger(ProfileNotificationService.class);
 
     private final JavaMailSender mailSender;
     private final String fromAddress;
@@ -34,6 +40,10 @@ public class ProfileNotificationService {
                 "Cinema E-Booking System"
         );
 
-        mailSender.send(message);
+        try {
+            mailSender.send(message);
+        } catch (MailException e) {
+            logger.error("Unable to send profile updated email to {}", email, e);
+        }
     }
 }
