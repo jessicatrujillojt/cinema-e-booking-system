@@ -1,4 +1,5 @@
 const API_BASE = "http://localhost:8080";
+let editingMovieId = null;
 
 
 async function checkAdminAccess() {
@@ -59,19 +60,25 @@ async function logout() {
 async function addMovie(event) {
     event.preventDefault();
 
+    const isEditing = editingMovieId !== null;
+
     const movie = {
-        title: document.getElementById("Title").value,
-        description: document.getElementById("Description").value,
-        posterUrl: document.getElementById("PosterURL").value,
-        trailerUrl: document.getElementById("TrailerURL").value,
+        title: document.getElementById("Title").value.trim(),
+        description: document.getElementById("Description").value.trim(),
+        posterUrl: document.getElementById("PosterURL").value.trim(),
+        trailerUrl: document.getElementById("TrailerURL").value.trim(),
         rating: document.getElementById("rating").value,
         genre: document.getElementById("Genre").value,
         status: document.getElementById("status").value
     };
 
+    const url = isEditing
+        ? `${API_BASE}/api/movies/${editingMovieId}`
+        : `${API_BASE}/api/movies`;
+
     try {
-        const response = await fetch(`${API_BASE}/api/movies`, {
-            method: "POST",
+        const response = await fetch(url, {
+            method: isEditing ? "PUT" : "POST",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -86,17 +93,27 @@ async function addMovie(event) {
         }
 
         const savedMovie = await response.json();
-showNotification(`Movie "${savedMovie.title}" added successfully.`, "success");
-        
+
+        showNotification(
+            isEditing
+                ? `Movie "${savedMovie.title}" updated successfully.`
+                : `Movie "${savedMovie.title}" added successfully.`,
+            "success"
+        );
+
+        resetMovieForm();
 
         await loadMovies();
 
-        document
-        .getElementById("cardForm")
-        .reset();
     } catch (error) {
-        console.error("Add movie error:", error);
-        showNotification("Unable to add movie.", "error");
+        console.error("Save movie error:", error);
+
+        showNotification(
+            isEditing
+                ? "Unable to update movie."
+                : "Unable to add movie.",
+            "error"
+        );
     }
 }
 
@@ -447,10 +464,12 @@ async function deleteMovie(
     movieTitle
 ) {
 
-    const confirmed =
-        confirm(
-            `Delete "${movieTitle}"?`
-        );
+    const confirmed = await showConfirmation({
+        title: "Delete Movie?",
+        message: `Are you sure you want to delete "${movieTitle}"?`,
+        description: "This action cannot be undone.",
+        confirmText: "Delete Movie"
+    });
 
     if (!confirmed) {
         return;
@@ -501,100 +520,53 @@ async function deleteMovie(
 }
 
 
-async function editMovie(movie) {
+function editMovie(movie) {
 
-    const newTitle =
-        prompt(
-            "Movie title:",
-            movie.title
-        );
+    editingMovieId = movie.id;
 
-    if (newTitle === null) {
-        return;
-    }
+    document.getElementById("Title").value =
+        movie.title;
 
-    const newGenre =
-        prompt(
-            "Genre:",
-            movie.genre
-        );
+    document.getElementById("Description").value =
+        movie.description;
 
-    if (newGenre === null) {
-        return;
-    }
+    document.getElementById("PosterURL").value =
+        movie.posterUrl;
 
-    const newRating =
-        prompt(
-            "Rating:",
-            movie.rating
-        );
+    document.getElementById("TrailerURL").value =
+        movie.trailerUrl;
 
-    if (newRating === null) {
-        return;
-    }
+    document.getElementById("rating").value =
+        movie.rating;
 
-    const updatedMovie = {
-        title: newTitle.trim(),
-        genre: newGenre.trim(),
-        rating: newRating.trim(),
-        description: movie.description,
-        posterUrl: movie.posterUrl,
-        trailerUrl: movie.trailerUrl,
-        status: movie.status
-    };
+    document.getElementById("Genre").value =
+        movie.genre;
 
-    try {
+    document.getElementById("status").value =
+        movie.status;
 
-        const response = await fetch(
-            `${API_BASE}/api/movies/${movie.id}`,
-            {
-                method: "PUT",
+    document.getElementById("cardFormTitle").textContent =
+        "Edit Movie";
 
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                },
+    document.getElementById("saveCardButton").textContent =
+        "Save Changes";
 
-                credentials: "include",
+    document.getElementById("cardFormSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
 
-                body:
-                    JSON.stringify(
-                        updatedMovie
-                    )
-            }
-        );
+function resetMovieForm() {
 
-        if (!response.ok) {
+    editingMovieId = null;
 
-            const errorMessage =
-                await response.text();
+    document.getElementById("cardForm").reset();
 
-            showNotification(errorMessage, "error");
+    document.getElementById("cardFormTitle").textContent =
+        "Add Movie";
 
-            return;
-        }
-
-        await response.json();
-
-        showNotification(
-            "Movie updated successfully.",
-            "success"
-        );
-
-        await loadMovies();
-
-    } catch (error) {
-
-        console.error(
-            "Edit movie error:",
-            error
-        );
-
-        showNotification(
-            "Unable to edit movie.",
-            "error"
-        );
-    }
+    document.getElementById("saveCardButton").textContent =
+        "Save Movie";
 }
 
 document.addEventListener(
@@ -629,27 +601,23 @@ document.addEventListener(
 
         document
             .getElementById("addCardButton")
-            .addEventListener(
-                "click",
-                function () {
-                    document
-                        .getElementById("cardFormSection")
-                        .scrollIntoView({
-                            behavior: "smooth"
-                        });
-            }
-        );
+            .addEventListener("click", function () {
+
+                resetMovieForm();
+
+                document
+                    .getElementById("cardFormSection")
+                    .scrollIntoView({
+                        behavior: "smooth"
+                    });
+        });
 
         document
             .getElementById("cancelCardButton")
-            .addEventListener(
-                "click",
-                function () {
-                    document
-                        .getElementById("cardForm")
-                        .reset();
-            }
-        );
+            .addEventListener("click", function () {
+
+                resetMovieForm();
+        });
     }
 
     
