@@ -1,5 +1,10 @@
 package com.cinema.backend.service;
 
+import com.cinema.backend.factory.TicketFactory;
+import com.cinema.backend.factory.AdultTicketFactory;
+import com.cinema.backend.factory.ChildTicketFactory;
+import com.cinema.backend.factory.SeniorTicketFactory;
+
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -7,25 +12,25 @@ import java.math.BigDecimal;
 @Service
 public class TicketPricingService {
 
-    private static final BigDecimal ADULT_PRICE =
-            new BigDecimal("12.00");
+    private final TicketFactory adultFactory =
+            new AdultTicketFactory();
 
-    private static final BigDecimal CHILD_PRICE =
-            new BigDecimal("8.00");
+    private final TicketFactory childFactory =
+            new ChildTicketFactory();
 
-    private static final BigDecimal SENIOR_PRICE =
-            new BigDecimal("10.00");
+    private final TicketFactory seniorFactory =
+            new SeniorTicketFactory();
 
     public BigDecimal getAdultPrice() {
-        return ADULT_PRICE;
+        return adultFactory.createTicket().getPrice();
     }
 
     public BigDecimal getChildPrice() {
-        return CHILD_PRICE;
+        return childFactory.createTicket().getPrice();
     }
 
     public BigDecimal getSeniorPrice() {
-        return SENIOR_PRICE;
+        return seniorFactory.createTicket().getPrice();
     }
 
     public BigDecimal calculateTotal(
@@ -40,13 +45,13 @@ public class TicketPricingService {
                     "Ticket quantities cannot be negative.");
         }
 
-        BigDecimal adultTotal = ADULT_PRICE.multiply(
+        BigDecimal adultTotal = getAdultPrice().multiply(
                 BigDecimal.valueOf(adultTickets));
 
-        BigDecimal childTotal = CHILD_PRICE.multiply(
+        BigDecimal childTotal = getChildPrice().multiply(
                 BigDecimal.valueOf(childTickets));
 
-        BigDecimal seniorTotal = SENIOR_PRICE.multiply(
+        BigDecimal seniorTotal = getSeniorPrice().multiply(
                 BigDecimal.valueOf(seniorTickets));
 
         return adultTotal.add(childTotal).add(seniorTotal);
