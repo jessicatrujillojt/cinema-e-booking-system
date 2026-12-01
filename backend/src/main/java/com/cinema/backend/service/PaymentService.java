@@ -18,15 +18,18 @@ public class PaymentService {
     private final BookingRepository bookingRepository;
     private final CheckoutPricingService checkoutPricingService;
     private final PaymentCardService paymentCardService;
+    private final BookingConfirmationEmailService bookingConfirmationEmailService;
 
     public PaymentService(
             BookingRepository bookingRepository,
             CheckoutPricingService checkoutPricingService,
-            PaymentCardService paymentCardService) {
+            PaymentCardService paymentCardService,
+            BookingConfirmationEmailService bookingConfirmationEmailService) {
 
         this.bookingRepository = bookingRepository;
         this.checkoutPricingService = checkoutPricingService;
         this.paymentCardService = paymentCardService;
+        this.bookingConfirmationEmailService = bookingConfirmationEmailService;
     }
 
     // Complete a simulated payment
@@ -150,6 +153,11 @@ public class PaymentService {
         booking.setStatus(BookingStatus.CONFIRMED);
         booking.setReservationExpiresAt(null);
 
-        return bookingRepository.save(booking);
-    }
+        Booking confirmedBooking = bookingRepository.save(booking);
+
+        // Send confirmation email only after transaction commits
+        bookingConfirmationEmailService.sendAfterCommit(confirmedBooking);
+
+        return confirmedBooking;
+        }
 }
