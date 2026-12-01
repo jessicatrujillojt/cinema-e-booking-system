@@ -4,6 +4,10 @@ package com.cinema.backend.service;
 import com.cinema.backend.dto.BookingSummaryResponse;
 import com.cinema.backend.model.*;
 import com.cinema.backend.repository.*;
+import com.cinema.backend.service.CheckoutPricingService;
+import com.cinema.backend.service.CheckoutPricingService.CheckoutTotal;
+import java.time.LocalDateTime;
+import com.cinema.backend.dto.OrderHistoryResponse;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,6 +20,7 @@ public class BookingService {
 
     private final BookingRepository bookingRepository;
     private final BookingSeatRepository bookingSeatRepository;
+    private final CheckoutPricingService checkoutPricingService;
     private final ShowtimeRepository showtimeRepository;
     private final UserRepository userRepository;
     private final TicketPricingService ticketPricingService;
@@ -23,12 +28,14 @@ public class BookingService {
     public BookingService(
             BookingRepository bookingRepository,
             BookingSeatRepository bookingSeatRepository,
+            CheckoutPricingService checkoutPricingService,
             ShowtimeRepository showtimeRepository,
             UserRepository userRepository,
             TicketPricingService ticketPricingService) {
 
         this.bookingRepository = bookingRepository;
         this.bookingSeatRepository = bookingSeatRepository;
+        this.checkoutPricingService = checkoutPricingService;
         this.showtimeRepository = showtimeRepository;
         this.userRepository = userRepository;
         this.ticketPricingService = ticketPricingService;
@@ -135,8 +142,7 @@ public class BookingService {
                     "A valid booking session is required.");
         }
 
-        Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() ->
+        Booking booking = bookingRepository.findByIdForUpdate(bookingId)                .orElseThrow(() ->
                         new NoSuchElementException(
                                 "Booking not found."));
 
@@ -158,7 +164,13 @@ public class BookingService {
                     "Selected seats must match ticket quantity.");
         }
 
-        Showtime showtime = booking.getShowtime();
+        // Lock the showtime before checking seat availability
+        Showtime showtime = showtimeRepository
+                .findByIdForUpdate(booking.getShowtime().getId())
+                .orElseThrow(() ->
+                        new NoSuchElementException(
+                                "Showtime not found."));
+
         Showroom showroom = showtime.getShowroom();
 
         int rows = showroom.getRows();
@@ -221,6 +233,11 @@ public class BookingService {
         }
 
         booking.setStatus(BookingStatus.RESERVED);
+
+        // Hold selected seats for 5 minutes
+        booking.setReservationExpiresAt(
+                LocalDateTime.now().plusMinutes(5)
+        );
 
         return bookingRepository.save(booking);
     }
@@ -420,4 +437,112 @@ public class BookingService {
 
         return bookingRepository.save(booking);
     }
+    @Transactional(readOnly = true)
+public CheckoutTotal previewCheckout(
+        Long bookingId,
+        Long userId,
+        String bookingOwnerToken,
+        String promoCode) {
+
+    if (userId == null) {
+        throw new SecurityException(
+                "Please log in to continue checkout.");
+    }
+
+    if (bookingOwnerToken == null ||
+            bookingOwnerToken.isBlank()) {
+        throw new SecurityException(
+                "A valid booking session is required.");
+    }
+
+    Booking booking = bookingRepository.findById(bookingId)
+            .orElseThrow(() ->
+                    new NoSuchElementException(
+                            "Booking not found."));
+    
+    if (!bookingOwnerToken.equals(
+            booking.getBookingOwnerToken())) {
+        throw new SecurityException(
+                "You cannot access another session's booking.");
+    }
+
+    if (booking.getUser() == null ||
+            !userId.equals(booking.getUser().getUserId())) {
+        throw new SecurityException(
+                "This booking does not belong to your account.");
+    }
+
+    if (booking.getStatus() != BookingStatus.RESERVED) {
+        throw new IllegalArgumentException(
+                "Seats must be reserved before checkout.");
+    }
+
+    return checkoutPricingService.calculateTotal(
+            booking,
+            promoCode
+    );
+        }
+        
+    // Retrieve confirmed bookings for the logged-in user
+    @Transactional(readOnly = true)
+    public List<OrderHistoryResponse> getOrderHistory(Long userId) {
+
+        if (userId == null) {
+            throw new SecurityException(
+                    "Please log in to view your order history.");
+        }
+
+        return bookingRepository.findByUser_UserId(userId)
+                .stream()
+                .filter(booking ->
+                        booking.getStatus() == BookingStatus.CONFIRMED)
+                .sorted(Comparator.comparing(
+                        Booking::getPaidAt,
+                        Comparator.nullsLast(
+                                Comparator.reverseOrder()
+                        )
+                ))
+                .map(booking -> {
+
+                    Showtime showtime = booking.getShowtime();
+
+                    List<String> seats = bookingSeatRepository
+                            .findByBookingId(booking.getId())
+                            .stream()
+                            .map(BookingSeat::getSeatNumber)
+                            .sorted()
+                            .toList();
+
+                    return new OrderHistoryResponse(
+                            booking.getId(),
+                            showtime.getMovie().getTitle(),
+                            showtime.getShowDate(),
+                            showtime.getShowTime(),
+                            showtime.getShowroom().getName(),
+                            seats,
+                            booking.getAdultTickets(),
+                            booking.getChildTickets(),
+                            booking.getSeniorTickets(),
+                            booking.getTotalTickets(),
+                            booking.getTotalAmount(),
+                            booking.getPromotionCode(),
+                            booking.getPaidAt(),
+                            booking.getStatus().name()
+                    );
+                })
+                .toList();
+    }
+    
+@Transactional
+public void expireReservations() {
+
+    bookingRepository.cancelExpiredReservations(
+            BookingStatus.RESERVED,
+            BookingStatus.CANCELLED,
+            LocalDateTime.now()
+    );
 }
+
+}
+
+

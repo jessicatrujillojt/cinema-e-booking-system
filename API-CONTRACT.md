@@ -162,3 +162,95 @@ Movie → Showtime → Tickets → Seat Selection → Login (if needed) → Orde
 All session-based booking requests must use `credentials: "include"` to preserve the booking through login.
 
 Payment processing and final booking confirmation are not required for Sprint 3.
+### Checkout Pricing
+
+POST /api/bookings/{bookingId}/checkout-preview
+
+Calculates the checkout total with an optional promotional discount.
+
+Example request:
+
+{
+  "promoCode": "TEST10"
+}
+
+Example response:
+
+{
+  "subtotal": 32.00,
+  "discountAmount": 3.20,
+  "finalTotal": 28.80,
+  "promoCode": "TEST10"
+}
+
+Invalid and expired promo codes are rejected.
+Use an empty promoCode if no promotion is applied.
+
+### Payment Processing
+
+POST /api/payments/{bookingId}/complete
+
+Completes a simulated payment and confirms the booking.
+
+Login, reserved seats, and a confirmed checkout email are required.
+
+Example request using a saved card:
+
+{
+  "promoCode": "TEST10",
+  "savedCardId": 1
+}
+
+Example request using a new card:
+
+{
+  "promoCode": "TEST10",
+  "newCard": {
+    "cardNumber": "4242424242424242",
+    "cardholderName": "Jane Doe",
+    "expirationMonth": 12,
+    "expirationYear": 2028
+  }
+}
+
+Example response:
+
+{
+  "bookingId": 11,
+  "totalAmount": 28.80,
+  "status": "CONFIRMED",
+  "message": "Mock payment completed successfully."
+}
+
+Test cards:
+- 4242424242424242: Approved
+- 4000000000000002: Declined when entered as a new card
+
+Missing or expired cards and duplicate payments are rejected.
+Payments are simulated and do not charge real money.
+
+### Order History
+
+GET /api/bookings/history
+
+Returns confirmed bookings belonging to the logged-in user, including movie information, showtime, seats, ticket quantities, promotion code, total paid, and payment date.
+
+Bookings are returned from newest to oldest.
+
+### Seat Reservation Updates
+
+- Seats are reserved for 5 minutes.
+- Expired reservations are automatically cancelled.
+- Confirmed seats remain unavailable.
+- Expired bookings cannot complete payment.
+- Database locking prevents simultaneous reservations of the same seat and duplicate payment confirmations.
+
+All session-based requests must use credentials: "include".
+
+### Final Checkout Flow
+
+Movie → Showtime → Tickets → Seats → Login (if needed)
+→ Attach User → Order Summary → Apply Promotion (optional)
+→ Confirm Email → Payment → Booking Confirmation
+
+Order History displays completed bookings.

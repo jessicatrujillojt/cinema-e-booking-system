@@ -176,4 +176,28 @@ public class PaymentCardService {
 
         return number;
     }
+    @Transactional(readOnly = true)
+public void validateSavedCard(Long userId, Long cardId) {
+
+    if (cardId == null) {
+        throw new IllegalArgumentException(
+                "Please select a payment card.");
+    }
+
+    PaymentCard card = getOwnedCard(userId, cardId);
+
+    YearMonth expiration = YearMonth.of(
+            card.getExpirationYear(),
+            card.getExpirationMonth()
+    );
+
+    if (expiration.isBefore(YearMonth.now())) {
+        throw new IllegalArgumentException(
+                "Payment card has expired.");
+    }
+}
+public void validateNewCard(PaymentCardRequest request) {
+
+    validateCard(request);
+}
 }

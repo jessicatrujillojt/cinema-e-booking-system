@@ -2,6 +2,7 @@ package com.cinema.backend.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "bookings")
@@ -44,6 +45,20 @@ public class Booking {
 
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+    // Final amount charged after discounts
+    @Column(name = "total_amount", precision = 10, scale = 2)
+    private BigDecimal totalAmount;
+
+    @Column(name = "reservation_expires_at")
+    private LocalDateTime reservationExpiresAt;
+
+    // Date and time payment was completed
+    @Column(name = "paid_at")
+    private LocalDateTime paidAt;
+
+    // Applied promotion code, if any
+    @Column(name = "promotion_code", length = 50)
+    private String promotionCode;
 
     public Booking() {
     }
@@ -129,5 +144,35 @@ public class Booking {
 
     public void setCheckoutEmail(String checkoutEmail) {
         this.checkoutEmail = checkoutEmail;
+    }
+    public BigDecimal getTotalAmount() {
+    return totalAmount;
+    }
+
+    public void setTotalAmount(BigDecimal totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public LocalDateTime getPaidAt() {
+        return paidAt;
+    }
+
+    public void setPaidAt(LocalDateTime paidAt) {
+        this.paidAt = paidAt;
+    }
+
+    public String getPromotionCode() {
+        return promotionCode;
+    }
+
+    public void setPromotionCode(String promotionCode) {
+        this.promotionCode = promotionCode;
+    }
+    public LocalDateTime getReservationExpiresAt() {
+        return reservationExpiresAt;
+    }
+
+    public void setReservationExpiresAt(LocalDateTime reservationExpiresAt) {
+        this.reservationExpiresAt = reservationExpiresAt;
     }
 }

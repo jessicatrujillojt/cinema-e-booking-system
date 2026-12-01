@@ -6,6 +6,7 @@ import com.cinema.backend.model.Booking;
 import com.cinema.backend.model.BookingSeat;
 import com.cinema.backend.service.BookingService;
 import com.cinema.backend.repository.BookingSeatRepository;
+import com.cinema.backend.service.CheckoutPricingService.CheckoutTotal;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -322,6 +323,85 @@ public class BookingController {
         }
     }
 
+@PostMapping("/{bookingId}/checkout-preview")
+public ResponseEntity<?> previewCheckout(
+        @PathVariable Long bookingId,
+        @RequestBody CheckoutPreviewRequest request,
+        HttpSession session) {
+
+    Object userIdObject = session.getAttribute("userId");
+
+    if (!(userIdObject instanceof Long userId)) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of(
+                        "error",
+                        "Please log in to continue checkout."
+                ));
+    }
+
+    String token = (String) session.getAttribute(BOOKING_TOKEN);
+
+    if (token == null) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(Map.of(
+                        "error",
+                        "No active booking session found."
+                ));
+    }
+
+    try {
+        CheckoutTotal total = bookingService.previewCheckout(
+                bookingId,
+                userId,
+                token,
+                request.promoCode()
+        );
+
+        return ResponseEntity.ok(total);
+
+    } catch (SecurityException e) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", e.getMessage()));
+
+    } catch (IllegalArgumentException e) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("error", e.getMessage()));
+
+    } catch (NoSuchElementException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", e.getMessage()));
+    }
+}
+
+    // Retrieve completed bookings for the logged-in user
+    @GetMapping("/history")
+    public ResponseEntity<?> getOrderHistory(
+            HttpSession session) {
+
+        Object userIdObject = session.getAttribute("userId");
+
+        // Require login
+        if (!(userIdObject instanceof Long userId)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of(
+                            "error",
+                            "Please log in to view your order history."
+                    ));
+        }
+
+        try {
+            return ResponseEntity.ok(
+                    bookingService.getOrderHistory(userId)
+            );
+
+        } catch (SecurityException e) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", e.getMessage()));
+        }
+    }
+
+
+
     // Request DTOs
     public record CreateBookingRequest(
             Long showtimeId,
@@ -337,4 +417,7 @@ public class BookingController {
     public record CheckoutEmailRequest(
             String emailAddress
     ) {}
+    public record CheckoutPreviewRequest(
+        String promoCode
+) {}
 }
