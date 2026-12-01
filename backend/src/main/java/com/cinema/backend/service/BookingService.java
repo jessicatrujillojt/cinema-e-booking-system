@@ -82,6 +82,16 @@ public class BookingService {
                         new NoSuchElementException(
                                 "Showtime not found."));
 
+        LocalDateTime showtimeStart = LocalDateTime.of(
+        showtime.getShowDate(),
+        showtime.getShowTime()
+        );
+
+        if (!showtimeStart.isAfter(LocalDateTime.now())) {
+         throw new IllegalArgumentException(
+                "Cannot book a showtime that has already started.");
+        }
+        
         Showroom showroom = showtime.getShowroom();
 
         if (showroom == null ||
