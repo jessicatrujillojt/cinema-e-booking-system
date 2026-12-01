@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import java.util.NoSuchElementException;
 
 import java.util.List;
 
@@ -103,4 +104,13 @@ public class PaymentCardController {
                 .badRequest()
                 .body(exception.getMessage());
     }
+
+    @ExceptionHandler(NoSuchElementException.class)
+        public ResponseEntity<String> handleNotFound(
+                NoSuchElementException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body("Requested resource not found");
+        }
 }
