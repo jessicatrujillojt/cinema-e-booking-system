@@ -62,12 +62,25 @@
             </p>
 
             <p>
-                Payment processing is not completed in this sprint.
+                Select a saved payment card or enter a new card to complete your booking.
             </p>
 
 
             <form id="paymentForm">
 
+                <div class="form-group">
+                    <label for="savedCard">
+                        Payment Method:
+                    </label>
+
+                    <select id="savedCard">
+                        <option value="">
+                            Use a New Card
+                        </option>
+                    </select>
+                </div>
+
+                <div id="newCardFields">
                 <div class="form-group">
 
                     <label for="cardholderName">
@@ -81,6 +94,7 @@
                     >
 
                 </div>
+
 
 
                 <div class="form-group">
@@ -129,7 +143,34 @@
                     >
 
                 </div>
+            </div>
 
+                <div class="form-group">
+    <label for="promoCode">
+        Promotion Code (Optional):
+    </label>
+
+    <input
+        type="text"
+        id="promoCode"
+        placeholder="Enter promotion code"
+    >
+
+    <button
+        type="button"
+        id="applyPromoButton"
+    >
+        Apply Promotion
+    </button>
+    </div>
+
+    <div class="form-group">
+        <p id="promoMessage" role="status"></p>
+
+        <h3>
+            Total: <span id="paymentTotal">--</span>
+        </h3>
+    </div>
 
                 <button
                     type="submit"
