@@ -139,12 +139,20 @@ public class ShowtimeController {
         return showtimeRepository.findAll();
     }
 
-    // Get all showtimes for one movie
+    // Get upcoming showtimes for one movie
     @GetMapping("/movie/{movieId}")
     public List<Showtime> getShowtimesByMovie(
             @PathVariable Long movieId
     ) {
-        return showtimeRepository.findByMovieId(movieId);
+        LocalDateTime now = LocalDateTime.now();
+
+        return showtimeRepository.findByMovieId(movieId)
+                .stream()
+                .filter(showtime -> LocalDateTime.of(
+                        showtime.getShowDate(),
+                        showtime.getShowTime()
+                ).isAfter(now))
+                .toList();
     }
 
     // Request body used when scheduling a showtime
