@@ -6,6 +6,9 @@ const searchInput =
 const genreSelect =
     document.getElementById("genre");
 
+const showDateSelect =
+    document.getElementById("show-date");
+
 const movieGrid =
     document.getElementById("movie-grid");
 
@@ -16,6 +19,7 @@ const noResults =
 let favoriteIds = new Set();
 let loggedIn = false;
 let allMovies = [];
+let allShowtimes = [];
 
 
 /*
@@ -397,7 +401,7 @@ async function loadAllMovies() {
             await response.json();
 
 
-        displayMovies(allMovies);
+        applyFilters();
 
     } catch (error) {
 
@@ -414,79 +418,117 @@ async function loadAllMovies() {
 }
 
 
+
 /*
- * Search movies by title.
+ * Load upcoming showtimes and populate the date dropdown.
  */
-searchInput.addEventListener(
-    "input",
-    function () {
+async function loadShowDates() {
 
-        const searchText =
-            searchInput.value
-                .trim()
-                .toLowerCase();
+    try {
 
-
-        const filteredMovies =
-            allMovies.filter(
-                function (movie) {
-
-                    return movie.title
-                        .toLowerCase()
-                        .includes(
-                            searchText
-                        );
-                }
-            );
-
-
-        displayMovies(
-            filteredMovies
+        const response = await fetch(
+            `${API_BASE}/api/showtimes`
         );
-    }
-);
 
-
-/*
- * Filter movies by genre.
- */
-genreSelect.addEventListener(
-    "change",
-    function () {
-
-        const selectedGenre =
-            genreSelect.value
-                .toLowerCase();
-
-
-        if (
-            selectedGenre === "all"
-        ) {
-
-            displayMovies(
-                allMovies
-            );
-
-            return;
+        if (!response.ok) {
+            throw new Error("Unable to load showtimes.");
         }
 
+        const showtimes = await response.json();
 
-        const filteredMovies =
-            allMovies.filter(
-                function (movie) {
+        allShowtimes = showtimes.filter(showtime =>
+            new Date(
+                `${showtime.showDate}T${showtime.showTime}`
+            ) > new Date() &&
+            allMovies.some(movie =>
+                movie.id === showtime.movie.id
+            )
+        );
 
-                    return movie.genre
-                        .toLowerCase() ===
-                        selectedGenre;
-                }
+        const uniqueDates = [...new Set(
+            allShowtimes.map(showtime =>
+                showtime.showDate
+            )
+        )].sort();
+
+        showDateSelect.innerHTML =
+            '<option value="all">All Dates</option>';
+
+        uniqueDates.forEach(date => {
+
+            const option = document.createElement("option");
+
+            option.value = date;
+
+            option.textContent = new Date(
+                `${date}T00:00:00`
+            ).toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric"
+            });
+
+            showDateSelect.appendChild(option);
+        });
+
+    } catch (error) {
+
+        console.error("Error loading show dates:", error);
+
+        showDateSelect.innerHTML =
+            '<option value="all">Dates unavailable</option>';
+
+    }
+}
+
+
+/*
+ * Apply search, genre, and showdate filters together.
+ */
+function applyFilters() {
+
+    const searchText =
+        searchInput.value.trim().toLowerCase();
+
+    const selectedGenre =
+        genreSelect.value.toLowerCase();
+
+    const selectedDate =
+        showDateSelect.value;
+
+    const filteredMovies = allMovies.filter(movie => {
+
+        const matchesSearch =
+            movie.title.toLowerCase().includes(searchText);
+
+        const matchesGenre =
+            selectedGenre === "all" ||
+            movie.genre.toLowerCase() === selectedGenre;
+
+        const matchesDate =
+            selectedDate === "all" ||
+            allShowtimes.some(showtime =>
+                showtime.movie.id === movie.id &&
+                showtime.showDate === selectedDate
             );
 
+        return matchesSearch &&
+               matchesGenre &&
+               matchesDate;
+    });
 
-        displayMovies(
-            filteredMovies
-        );
-    }
-);
+    displayMovies(filteredMovies);
+}
+
+
+/*
+ * Apply filters whenever the customer changes a control.
+ */
+searchInput.addEventListener("input", applyFilters);
+
+genreSelect.addEventListener("change", applyFilters);
+
+showDateSelect.addEventListener("change", applyFilters);
 
 
 /*
@@ -498,52 +540,8 @@ document.addEventListener(
 
         await loadFavorites();
         await loadAllMovies();
+        await loadShowDates();
+
+        applyFilters();
     }
 );
-
-/* 
-* Populate the show date dropdown with unique dates from the movies.
-
-const showDate = document.getElementById("show-date");
-
-function populateDates() {
-    const today = new Date();
-
-    // Display the next 30 days
-    for (let i = 0; i < 30; i++) {
-        const date = new Date(today);
-        date.setDate(today.getDate() + i);
-
-        const value = date.toISOString().split("T")[0];
-
-        const label = date.toLocaleDateString("en-US", {
-            weekday: "long",
-            month: "long",
-            day: "numeric"
-        });
-
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = label;
-
-        showDate.appendChild(option);
-    }
-}
-
-populateDates();
-showDate.addEventListener("change", function () {
-    const selectedDate = this.value;
-
-    if (selectedDate === "all") {
-        // Display all movies
-        displayMovies(allMovies);
-    } else {
-        // Display movies available on selected date
-        const filteredMovies = allMovies.filter(movie =>
-            movie.showDates.includes(selectedDate)
-        );
-
-        displayMovies(filteredMovies);
-    }
-});
-*/
