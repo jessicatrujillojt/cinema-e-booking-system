@@ -61,8 +61,8 @@ async function loadTrailers() {
             card.appendChild(title);
             trailerTrack.appendChild(card);
 
-            const trailerId = new URL(movie.trailerUrl)
-                .pathname.split("/embed/")[1];
+            const trailerURL = new URL(movie.trailerUrl);
+            const trailerId = trailerURL.pathname.split("/embed/")[1].split("/")[0];
 
             const player = new YT.Player(video.id, {
                 width: "300",

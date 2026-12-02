@@ -16,8 +16,29 @@
         <div class="navsection">
             <p> <a href="home.html">Home</a></p>
             <p> <a href="browse.html">Browse</a></p>
-            <p><button type="button" class="login-btn" onclick="location.href='login.html'">Login</button></p>
-            <p><button type="button" class="login-btn" onclick="location.href='profile.html'">Profile</button></p>
+            <section id="loginNav">
+    <button type="button" class="login-btn"
+        onclick="location.href='login.html'">Login</button>
+</p>
+            </section>
+            <section id="profileNav" hidden>
+            <p>
+                <button type="button" class="login-btn"
+                    onclick="location.href='profile.html'">
+                    Profile
+                </button>
+            </p>
+        </section>
+
+        <section id="logoutNav" hidden>
+            <p>
+                <button type="button" class="login-btn" id="logoutButton">
+                    Logout
+                </button>
+            </p>
+        </section>
+    </div>
+</nav>
         </div>
     </nav>
 
@@ -67,5 +88,6 @@
     <p> &copy; 2024 Movie Poster Title. All rights reserved.</p>
     </footer>
     <script src="details.js"></script>
+    <script src="nav.js"></script>
 </body>
 </html>

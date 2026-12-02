@@ -849,3 +849,41 @@ footer {
     gap: 12px;
     margin-top: 15px;
 }
+
+/* INDIVIDUAL SHOWTIME BUTTONS */
+
+#showtime-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#showtime-buttons .time {
+    background: #bd91d2;
+    color: #302238;
+    border: 1px solid #a477b5;
+    border-radius: 30px;
+    padding: 14px 22px;
+    min-width: 155px;
+    font-family: "Lora", serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#showtime-buttons .time:hover {
+    background: #493052;
+    color: #fff8ef;
+    border-color: #493052;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(48, 34, 56, 0.18);
+}
+.rating-badge::before {
+    content: "★";
+    display: inline-block;
+    color: #d69b45 !important;
+    font-size: 24px;
+    margin-right: 8px;
+}
