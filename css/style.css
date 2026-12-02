@@ -1977,3 +1977,68 @@ footer p {
     background-position: right 25px center;
     padding-right: 45px;
 }
+
+/* Payment page styling */
+
+.payment-summary {
+    box-sizing: border-box;
+    padding: 32px;
+}
+
+.payment-summary h2 {
+    margin: 0 0 24px;
+    padding: 0;
+    text-align: left;
+}
+
+.payment-summary p {
+    margin: 0 0 18px;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.payment-summary .form-group {
+    margin-bottom: 18px;
+}
+
+.payment-summary label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.payment-summary input,
+.payment-summary select {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.payment-summary #applyPromoButton {
+    margin-top: 10px;
+    padding: 10px 18px;
+}
+
+.payment-summary .checkout-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    margin: 20px 0 0;
+    text-align: center;
+    text-decoration: none;
+    font-family: inherit;
+    border-radius: 8px;
+}
+
+.payment-summary .confirmation-button {
+    background-color: #302137;
+    color: white;
+}
+
+.payment-summary .confirmation-button:hover {
+    background-color: #49354f;
+}

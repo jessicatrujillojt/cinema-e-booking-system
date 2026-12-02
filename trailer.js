@@ -32,9 +32,11 @@ async function loadTrailers() {
         const movies = await response.json();
 
         const moviesWithTrailers = movies.filter(movie =>
-            movie.trailerUrl &&
-            movie.trailerUrl.includes("youtube.com/embed/")
-        );
+            typeof movie.trailerUrl === "string" &&
+            /^https:\/\/(?:www\.)?youtube\.com\/embed\/[A-Za-z0-9_-]{11}(?:[/?#]|$)/.test(
+                movie.trailerUrl
+            )
+        ).slice(0, 6);
 
         trailerTrack.innerHTML = "";
         players = [];
@@ -69,7 +71,7 @@ async function loadTrailers() {
                 height: "169",
                 videoId: trailerId,
                 playerVars: {
-                    autoplay: 1,
+                    autoplay: 0,
                     mute: 1,
                     playsinline: 1,
                     enablejsapi: 1
@@ -77,7 +79,10 @@ async function loadTrailers() {
                 events: {
     onReady: event => {
         event.target.mute();
-        event.target.playVideo();
+
+        if (index === 0) {
+            event.target.playVideo();
+        }
     },
 
     onStateChange: event => {

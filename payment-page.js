@@ -419,14 +419,23 @@ paymentForm.addEventListener(
             paymentTotal.textContent =
                 "$" + Number(result.totalAmount).toFixed(2);
 
+            paymentMessage.style.whiteSpace = "pre-line";
+
             paymentMessage.textContent =
-                `Payment successful! ` +
-                `Booking #${result.bookingId} is confirmed. ` +
-                `Total paid: $${Number(result.totalAmount).toFixed(2)}.`;
+                `Your payment was successful!\n ` +
+                `Booking #${result.bookingId} is confirmed.\n ` +
+                `Total paid: $${Number(result.totalAmount).toFixed(2)}\n\n. ` +
+                `Thank you for your purchase. Enjoy your movie!`;
 
             paymentForm.reset();
 
             paymentForm.style.display = "none";
+
+            document.getElementById("paymentHeading").textContent =
+                "Booking Confirmed!";
+
+            document.getElementById("paymentInstructions").style.display =
+                "none";
 
             sessionStorage.removeItem("bookingId");
 
@@ -440,7 +449,7 @@ paymentForm.addEventListener(
             homeLink.textContent =
                 "Return to Homepage";
 
-            homeLink.className = "checkout-button";
+            homeLink.className = "checkout-button confirmation-button";
 
             paymentMessage.after(homeLink);
 
