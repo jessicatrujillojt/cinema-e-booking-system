@@ -56,11 +56,27 @@ function loadMovies() {
                 const description =
                     document.createElement("h5");
 
-                description.textContent =
-                    movie.showtimes &&
-                    movie.showtimes[0]
-                        ? `Showtime: ${movie.showtimes[0]}`
-                        : "No showtimes available";
+                description.textContent = "Loading showtimes...";
+
+                fetch(`${API_BASE}/api/showtimes/movie/${movie.id}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error("Failed to load showtimes");
+                        }
+
+                        return response.json();
+                    })
+                    .then(showtimes => {
+                        description.textContent =
+                            showtimes.length > 0
+                                ? `${showtimes.length} showtimes available`
+                                : movie.status === "Coming Soon"
+                                    ? "Coming Soon"
+                                    : "No showtimes available";
+                    })
+                    .catch(() => {
+                        description.textContent = "Unable to load showtimes";
+                    });
 
 
                 const button =
