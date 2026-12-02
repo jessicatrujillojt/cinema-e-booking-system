@@ -109,9 +109,10 @@ public class AdminAuthorizationFilter
             path.startsWith("/api/showtimes/")
         ) {
 
-            return isWriteRequest ||
+            return isWriteRequest; /*||
                     path.equals("/api/showtimes") ||
                     path.equals("/api/showtimes/");
+                    */
         }
 
 
