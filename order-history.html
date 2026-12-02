@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Order History | Cinema E-Booking</title>
+
+    <style>
+        #order-history {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .order-card {
+            border: 1px solid #999;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .order-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .order-card p {
+            margin: 8px 0;
+        }
+
+        .order-status {
+            color: inherit;
+            font-weight: bold;
+        }
+
+        .history-message {
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <h1>Movie E-Booking System</h1>
+
+        <div class="navsection">
+            <p><a href="home.html">Home</a></p>
+            <p><a href="browse.html">Browse</a></p>
+
+            <p id="profileNav" hidden>
+                <a href="profile.html">Profile</a>
+            </p>
+
+            <p id="loginNav" hidden>
+                <button type="button"
+                        class="login-btn"
+                        onclick="location.href='login.html'">
+                    Login
+                </button>
+            </p>
+
+            <section class="logout-btn" id="logoutNav" hidden>
+                <p>
+                    <button type="button"
+                            class="login-btn"
+                            id="logoutButton">
+                        Logout
+                    </button>
+                </p>
+            </section>
+        </div>
+    </nav>
+
+    <main class="browse-page">
+
+        <h2>Your Order History</h2>
+
+        <p id="history-message"
+           class="history-message"
+           role="status">
+            Loading your orders...
+        </p>
+
+        <section id="order-history"></section>
+
+        <button type="button"
+                class="bigbutton"
+                onclick="window.location.href='profile.html'">
+            Back to Profile
+        </button>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Movie E-Booking System. All rights reserved.</p>
+    </footer>
+
+    <script src="order-history.js"></script>
+    <script src="nav.js"></script>
+</body>
+</html>
