@@ -1171,11 +1171,11 @@ button {
 /* favorites button */
 
 .favorite-button {
-    background: transparent;
+   background: transparent;
     border: none;
     color: #3e1f48;
     cursor: pointer;
-    font-size: 1.8rem;
+    font-size: 14px;
     padding: 6px 10px;
     transition: transform 0.2s, color 0.2s;
 }
@@ -1461,4 +1461,283 @@ button {
         font-size: 32px;
     }
 
+}
+/* Smaller Remove from Favorites button */
+#favorites-grid .favorite-button {
+    font-size: 12px !important;
+}
+
+
+
+/* Homepage trailer carousel */
+
+.trailer-section-home {
+    width: 94%;
+    margin: 30px auto;
+    padding: 30px 25px;
+    box-sizing: border-box;
+    color: white;
+    background: #302238;
+    border: 1px solid #765581;
+    border-radius: 16px;
+}
+
+.trailer-section-home h2 {
+    text-align: center;
+    color: #f3d9ff;
+    font-family: "Instrument Serif", serif;
+    font-size: 36px;
+    margin: 0 0 25px;
+}
+
+.trailer-carousel-home {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.trailer-track-home {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 12px 5px;
+    scrollbar-width: thin;
+}
+
+.trailer-card-home {
+    flex: 0 0 300px;
+    width: 300px;
+    background: #f5eafa;
+    border: 2px solid #d5b2e4;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.trailer-card-home iframe {
+    display: block;
+    width: 100%;
+    height: 169px;
+    border: none;
+}
+
+.trailer-card-home h3 {
+    color: #493052;
+    font-size: 16px;
+    padding: 12px;
+    margin: 0;
+}
+
+.carousel-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    background: #bd91d2;
+    color: #302238;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.carousel-btn:hover {
+    background: #e1c4ed;
+}
+
+@media (max-width: 600px) {
+    .trailer-section-home {
+        padding: 20px 12px;
+    }
+
+    .trailer-section-home h2 {
+    text-align: center;
+    width: 100%;
+    display: block;
+    margin: 0 auto 25px;
+    color: #f3d9ff;
+    font-family: "Instrument Serif", serif;
+    font-size: 36px;
+}
+
+    .trailer-card-home {
+        flex-basis: 260px;
+        width: 260px;
+    }
+
+    .trailer-card-home iframe {
+        height: 146px;
+    }
+}
+.trailer-section-home {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.trailer-section-home h2 {
+    align-self: center;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   HOMEPAGE DREAMY CINEMA THEME
+================================= */
+
+body {
+    background-color: #fff8ef;
+    color: #302238;
+    font-family: "Lora", serif;
+}
+
+/* Navigation */
+body > nav {
+    background: #302238;
+    color: #fff8ef;
+    padding: 22px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(48, 34, 56, 0.15);
+}
+
+body > nav h1 {
+    font-family: "Instrument Serif", serif;
+    font-size: 32px;
+    color: #f7dce8;
+    margin: 0;
+}
+
+.navsection {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.navsection p {
+    margin: 0;
+}
+
+.navsection a {
+    color: #fff8ef;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.navsection a:hover {
+    color: #e5bfe9;
+}
+
+/* General homepage sections */
+#recommendation-section {
+    background: #f5eafa;
+    border: 1px solid #e3cce9;
+    border-radius: 18px;
+    padding: 35px;
+    margin: 35px auto;
+    width: 90%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#recommendation-section h2,
+body > h2 {
+    font-family: "Instrument Serif", serif;
+    color: #493052;
+    font-size: 34px;
+    text-align: center;
+    margin: 35px 0 25px;
+}
+
+#recommendation-message {
+    color: #765581;
+    font-size: 16px;
+}
+
+/* AI recommendation button */
+#recommendation-button {
+    background: #bd91d2;
+    color: #302238;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 24px;
+    font-family: "Lora", serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#recommendation-button:hover {
+    background: #d9b8e7;
+    transform: translateY(-2px);
+}
+
+/* Movie card containers */
+.card-container-home {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 30px;
+}
+
+/* Footer */
+footer {
+    background: #302238;
+    color: #f5eafa;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* General button transitions */
+button {
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    body > nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    body > nav h1 {
+        font-size: 27px;
+        text-align: center;
+    }
+
+    .navsection {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #recommendation-section {
+        width: 94%;
+        padding: 22px 15px;
+    }
+
+    .card-container-home {
+        padding: 10px;
+        gap: 15px;
+    }
+}
+.favorite-button {
+    display: block;
+    margin: 10px auto;
+    text-align: center;
 }
