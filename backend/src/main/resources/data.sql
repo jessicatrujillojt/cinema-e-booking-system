@@ -445,3 +445,116 @@ ALTER COLUMN id RESTART WITH (
     SELECT GREATEST(100, COALESCE(MAX(id), 0) + 1)
     FROM movie
 );
+-- Seed showtimes for currently running movies
+INSERT INTO showtime (movie_id, showroom_id, show_date, show_time)
+SELECT v.movie_id, v.showroom_id, v.show_date, v.show_time
+FROM (VALUES
+
+    -- Resident Evil
+    (1, 1, DATE '2026-12-05', TIME '12:00:00'),
+    (1, 2, DATE '2026-12-06', TIME '16:00:00'),
+    (1, 3, DATE '2026-12-07', TIME '20:00:00'),
+
+    -- The Weight
+    (2, 2, DATE '2026-12-05', TIME '12:00:00'),
+    (2, 3, DATE '2026-12-06', TIME '16:00:00'),
+    (2, 1, DATE '2026-12-07', TIME '20:00:00'),
+
+    -- Hope
+    (3, 3, DATE '2026-12-05', TIME '12:00:00'),
+    (3, 1, DATE '2026-12-06', TIME '16:00:00'),
+    (3, 2, DATE '2026-12-07', TIME '20:00:00'),
+
+    -- Practical Magic 2
+    (4, 1, DATE '2026-12-05', TIME '16:00:00'),
+    (4, 2, DATE '2026-12-06', TIME '20:00:00'),
+    (4, 3, DATE '2026-12-07', TIME '12:00:00'),
+
+    -- Runner
+    (5, 2, DATE '2026-12-05', TIME '16:00:00'),
+    (5, 3, DATE '2026-12-06', TIME '20:00:00'),
+    (5, 1, DATE '2026-12-07', TIME '12:00:00'),
+
+    -- Interstellar
+    (12, 3, DATE '2026-12-05', TIME '16:00:00'),
+    (12, 1, DATE '2026-12-06', TIME '20:00:00'),
+    (12, 2, DATE '2026-12-07', TIME '12:00:00'),
+
+    -- Arrival
+    (13, 1, DATE '2026-12-05', TIME '20:00:00'),
+    (13, 2, DATE '2026-12-06', TIME '12:00:00'),
+    (13, 3, DATE '2026-12-07', TIME '16:00:00'),
+
+    -- The Conjuring
+    (16, 2, DATE '2026-12-05', TIME '20:00:00'),
+    (16, 3, DATE '2026-12-06', TIME '12:00:00'),
+    (16, 1, DATE '2026-12-07', TIME '16:00:00'),
+
+    -- Insidious
+    (17, 3, DATE '2026-12-05', TIME '20:00:00'),
+    (17, 1, DATE '2026-12-06', TIME '12:00:00'),
+    (17, 2, DATE '2026-12-07', TIME '16:00:00'),
+
+    -- The Notebook
+    (19, 1, DATE '2026-12-08', TIME '12:00:00'),
+    (19, 2, DATE '2026-12-09', TIME '16:00:00'),
+    (19, 3, DATE '2026-12-10', TIME '20:00:00'),
+
+    -- La La Land
+    (20, 2, DATE '2026-12-08', TIME '12:00:00'),
+    (20, 3, DATE '2026-12-09', TIME '16:00:00'),
+    (20, 1, DATE '2026-12-10', TIME '20:00:00'),
+
+    -- Mean Girls
+    (22, 3, DATE '2026-12-08', TIME '12:00:00'),
+    (22, 1, DATE '2026-12-09', TIME '16:00:00'),
+    (22, 2, DATE '2026-12-10', TIME '20:00:00'),
+
+    -- Superbad
+    (23, 1, DATE '2026-12-08', TIME '16:00:00'),
+    (23, 2, DATE '2026-12-09', TIME '20:00:00'),
+    (23, 3, DATE '2026-12-10', TIME '12:00:00'),
+
+    -- Coco
+    (25, 2, DATE '2026-12-08', TIME '16:00:00'),
+    (25, 3, DATE '2026-12-09', TIME '20:00:00'),
+    (25, 1, DATE '2026-12-10', TIME '12:00:00'),
+
+    -- Gone Girl
+    (26, 3, DATE '2026-12-08', TIME '16:00:00'),
+    (26, 1, DATE '2026-12-09', TIME '20:00:00'),
+    (26, 2, DATE '2026-12-10', TIME '12:00:00'),
+
+    -- The Imitation Game
+    (28, 1, DATE '2026-12-08', TIME '20:00:00'),
+    (28, 2, DATE '2026-12-09', TIME '12:00:00'),
+    (28, 3, DATE '2026-12-10', TIME '16:00:00'),
+
+    -- The Godfather
+    (29, 2, DATE '2026-12-08', TIME '20:00:00'),
+    (29, 3, DATE '2026-12-09', TIME '12:00:00'),
+    (29, 1, DATE '2026-12-10', TIME '16:00:00'),
+
+    -- Paddington 2
+    (31, 3, DATE '2026-12-08', TIME '20:00:00'),
+    (31, 1, DATE '2026-12-09', TIME '12:00:00'),
+    (31, 2, DATE '2026-12-10', TIME '16:00:00'),
+
+    -- The Greatest Showman
+    (33, 1, DATE '2026-12-11', TIME '12:00:00'),
+    (33, 2, DATE '2026-12-12', TIME '16:00:00'),
+    (33, 3, DATE '2026-12-13', TIME '20:00:00'),
+
+    -- Knives Out
+    (34, 2, DATE '2026-12-11', TIME '12:00:00'),
+    (34, 3, DATE '2026-12-12', TIME '16:00:00'),
+    (34, 1, DATE '2026-12-13', TIME '20:00:00')
+
+) AS v(movie_id, showroom_id, show_date, show_time)
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM showtime s
+    WHERE s.showroom_id = v.showroom_id
+      AND s.show_date = v.show_date
+      AND s.show_time = v.show_time
+);
