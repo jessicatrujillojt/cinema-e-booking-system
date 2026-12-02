@@ -500,3 +500,50 @@ document.addEventListener(
         await loadAllMovies();
     }
 );
+
+/* 
+* Populate the show date dropdown with unique dates from the movies.
+
+const showDate = document.getElementById("show-date");
+
+function populateDates() {
+    const today = new Date();
+
+    // Display the next 30 days
+    for (let i = 0; i < 30; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+
+        const value = date.toISOString().split("T")[0];
+
+        const label = date.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric"
+        });
+
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+
+        showDate.appendChild(option);
+    }
+}
+
+populateDates();
+showDate.addEventListener("change", function () {
+    const selectedDate = this.value;
+
+    if (selectedDate === "all") {
+        // Display all movies
+        displayMovies(allMovies);
+    } else {
+        // Display movies available on selected date
+        const filteredMovies = allMovies.filter(movie =>
+            movie.showDates.includes(selectedDate)
+        );
+
+        displayMovies(filteredMovies);
+    }
+});
+*/
